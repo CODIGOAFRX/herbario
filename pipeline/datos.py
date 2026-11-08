@@ -85,7 +85,7 @@ for p in plantas:
     lugar = ', '.join(x for x in (o['lugar'], o['anio']) if x)
     lineas.append(f"| {p['mes']} | {p['nombre']} (*{p['latinLamina']}*) | *{o['titulo']}* ({o['tecnica']}) | "
                   f"{o['autor']} | {lugar} | [BHL]({p['bhl']}) · [Flickr]({p['flickr']}) |")
-lineas += ['', 'Tipografías: Bodoni Moda (Owen Earl) y Spectral (Production Type), con licencia SIL Open Font License 1.1.', '']
+lineas += ['', 'Tipografías: Besley (Owen Earl), Alegreya (Huerta Tipográfica) y Courier Prime (Alan Dague-Greene), con licencia SIL Open Font License 1.1.', '']
 open(os.path.join(raiz, 'CREDITOS.md'), 'w', encoding='utf-8').write('\n'.join(lineas))
 print(len(plantas), 'plantas,', len(meses), 'meses')
 

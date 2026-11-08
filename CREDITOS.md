@@ -41,4 +41,4 @@ Todas las láminas son de dominio público. Se descargaron de la Biodiversity He
 | diciembre | Muérdago (*Viscum album*) | *Deutschlands Flora in Abbildungen nach der Natur* (grabado coloreado a mano) | Jacob Sturm | Núremberg, 1798-1862 | [BHL](https://www.biodiversitylibrary.org/page/43617430) · [Flickr](https://www.flickr.com/photos/biodivlibrary/50902159986/) |
 | diciembre | Rusco (*Ruscus aculeatus*) | *Plantarum indigenarum et exoticarum icones ad vivum coloratae* (grabado coloreado a mano) | Anónimo | 1788 | [BHL](https://www.biodiversitylibrary.org/page/44260783) · [Flickr](https://www.flickr.com/photos/biodivlibrary/14206725406/) |
 
-Tipografías: Bodoni Moda (Owen Earl) y Spectral (Production Type), con licencia SIL Open Font License 1.1.
+Tipografías: Besley (Owen Earl), Alegreya (Huerta Tipográfica) y Courier Prime (Alan Dague-Greene), con licencia SIL Open Font License 1.1.

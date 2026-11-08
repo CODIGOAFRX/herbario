@@ -128,14 +128,15 @@ export function montarPliego(raiz, datos) {
     document.querySelectorAll('[data-guardar]').forEach(b => { b.hidden = false; });
 
     async function descargar(cianotipia) {
-        await document.fonts.ready;
+        // las mismas familias que las @font-face de herbario.css; se cargan antes de dibujar
+        await Promise.all(['italic 34px Alegreya', '700 32px Besley', '700 56px Besley', '30px "Courier Prime"'].map(f => document.fonts.load(f)));
         const W = 2030, H = 2940;                       // 29 × 42 cm a 70 px/cm
         const lienzo = document.createElement('canvas');
         lienzo.width = W; lienzo.height = H;
         const c = lienzo.getContext('2d');
-        c.fillStyle = cianotipia ? '#24559f' : '#f4f3ee';
+        c.fillStyle = cianotipia ? '#24559f' : '#f2ebdb';
         c.fillRect(0, 0, W, H);
-        const tinta = cianotipia ? '#f1f4fb' : '#1f241d';
+        const tinta = cianotipia ? '#f1f4fb' : '#2a2119';
         const ids = estado.plantas;
         const hs = huecos(ids.length);
         for (let i = 0; i < ids.length; i++) {
@@ -155,20 +156,20 @@ export function montarPliego(raiz, datos) {
                 c.drawImage(sil, x, y, iw, ih);
             } else c.drawImage(img, x, y, iw, ih);
             c.fillStyle = tinta; c.textAlign = 'center';
-            c.font = 'italic 34px "Bodoni Moda"'; c.fillText(p.latin, caja.x + caja.w / 2, caja.y + caja.h + 44);
-            c.font = '30px Spectral'; c.fillText(p.nombre, caja.x + caja.w / 2, caja.y + caja.h + 82);
+            c.font = 'italic 34px Alegreya'; c.fillText(p.latin, caja.x + caja.w / 2, caja.y + caja.h + 44);
+            c.font = '700 32px Besley'; c.fillText(p.nombre, caja.x + caja.w / 2, caja.y + caja.h + 84);
         }
         // Etiqueta
         const ex = W * 0.53, ey = H * 0.855, ew = W * 0.42, eh = H * 0.11;
         c.strokeStyle = tinta; c.globalAlpha = 0.5; c.lineWidth = 2;
         c.strokeRect(ex, ey, ew, eh);
         c.globalAlpha = 1; c.fillStyle = tinta; c.textAlign = 'left';
-        c.font = 'italic 56px "Bodoni Moda"';
+        c.font = '700 56px Besley';
         c.fillText(`Herbario${estado.recolector ? ` de ${estado.recolector}` : ' del año'}`.slice(0, 40), ex + 36, ey + 82, ew - 72);
-        c.font = '32px Spectral';
+        c.font = '30px "Courier Prime"';
         if (estado.lugar) c.fillText(estado.lugar, ex + 36, ey + 140, ew - 72);
         c.fillText(`${ids.length} ${ids.length === 1 ? 'planta' : 'plantas'} · ${new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}`, ex + 36, ey + (estado.lugar ? 190 : 140), ew - 72);
-        c.font = '24px Spectral';
+        c.font = '24px "Courier Prime"';
         c.fillText('Láminas: Biodiversity Heritage Library · pedrogomez.dev/proyecto/herbario', W * 0.05, H - 40);
         lienzo.toBlob(blob => {
             const a = document.createElement('a');

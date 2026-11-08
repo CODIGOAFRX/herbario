@@ -22,7 +22,7 @@ function pausa(x, L, c) {
 }
 
 // Fases de cada escena, en fracción del tramo
-const BROTA = [0, 0.28], FLORECE = [0.22, 0.5], FRUTO = [0.45, 0.7], SECA = [0.74, 0.98];
+const BROTA = [0, 0.28], FLORECE = [0.22, 0.5], FRUTO = [0.45, 0.7], SECA = [0.74, 0.98], SELLO = [0.02, 0.14];
 const tramo = (t, [a, b]) => suave((t - a) / (b - a));
 const rgb = hex => [1, 3, 5].map(k => parseInt(hex.slice(k, k + 2), 16));
 const mezcla = (a, b, t) => `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * t)).join(' ')})`;
@@ -42,7 +42,7 @@ export function montarAno(seccion, { porMes = 1.5, fundido = 0.12, demora = 0.5 
 
     const SEGMENTOS = articulos.map((el, i) => preparar(el, i));
     // El papel de cada mes (lo pone render.mjs); la página entera pasa de uno a otro con el scroll
-    const PAPELES = articulos.map(a => rgb(a.style.getPropertyValue('--papel-mes').trim() || '#e9ebe7'));
+    const PAPELES = articulos.map(a => rgb(a.style.getPropertyValue('--papel-mes').trim()));
     const raiz = document.documentElement;
     let vh = escenario.clientHeight, vw = innerWidth, arriba = 0, total = 0, activo = -1;
     let anchoMaquetado = innerWidth, leyendo = false, moviendo = false;
@@ -54,6 +54,8 @@ export function montarAno(seccion, { porMes = 1.5, fundido = 0.12, demora = 0.5 
             el, i, w: porMes,
             centro: el.dataset.estado === 'fruto' ? 0.66 : 0.52,
             nombre: el.querySelector('.mes__nombre'),
+            sello: el.querySelector('.mes__sello'),
+            fig,
             textos: [...el.querySelectorAll('.mes__cabeza, .mes__tambien')],
             etiqueta: el.querySelector('.etiqueta'),
             marco: el.querySelector('.marco'),
@@ -108,6 +110,8 @@ export function montarAno(seccion, { porMes = 1.5, fundido = 0.12, demora = 0.5 
             s.color.style.opacity = 1;
             s.seca.style.opacity = 0;
             for (const d of s.detalles) { d.el.style.opacity = 1; d.el.style.transform = 'none'; }
+            s.sello.style.opacity = s.sello.style.scale = '';
+            s.fig.style.removeProperty('--crece');
             marcarFase(s, -1);
             return;
         }
@@ -115,6 +119,11 @@ export function montarAno(seccion, { porMes = 1.5, fundido = 0.12, demora = 0.5 
         s.cuerpo.style.clipPath = k1 >= 1 ? 'none' : `inset(${((1 - k1) * 100).toFixed(2)}% -10% 0 -10%)`;
         s.cuerpo.style.transform = `translateY(${((1 - k1) * 4).toFixed(2)}%) rotate(${(-2.5 * k4).toFixed(2)}deg) scale(${(1 - 0.04 * k4).toFixed(4)})`;
         s.color.style.opacity = k2.toFixed(3);
+        s.fig.style.setProperty('--crece', k1 >= 1 ? 1 : 0);
+        // El sello del mes se estampa al empezar la escena: baja desde más grande y se queda
+        const kS = tramo(t, SELLO);
+        s.sello.style.opacity = (0.88 * kS).toFixed(3);
+        s.sello.style.scale = (1.6 - 0.6 * kS).toFixed(3);
         s.seca.style.opacity = k4.toFixed(3);
         const deriva = (0.5 - t) * 0.1 * vh;
         for (const d of s.detalles) {

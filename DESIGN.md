@@ -2,42 +2,39 @@
 name: Herbario del año
 description: Doce meses de láminas botánicas antiguas que brotan, florecen, dan fruto y se secan con el scroll.
 colors:
-  papel-enero: "#e9ebe7"
-  papel-mayo: "#ebeedb"
-  papel-julio: "#f0ead2"
-  papel-octubre: "#eadcc2"
-  papel-claro: "#f4f3ee"
-  tinta: "#1f241d"
-  tinta-2: "#4d5247"
-  savia: "#3b6231"
+  papel-enero: "#e3dfd5"
+  papel-mayo: "#e9dec2"
+  papel-julio: "#ebd8b2"
+  papel-octubre: "#e2c9a2"
+  papel-claro: "#f2ebdb"
+  tinta: "#2a2119"
+  tinta-2: "#5d5142"
+  prusia: "#1e3d6e"
   cianotipia: "#24559f"
+  cinta: "rgb(196 172 128 / .72)"
 typography:
   display:
-    fontFamily: "'Bodoni Moda', Didot, 'Bodoni 72', Georgia, serif"
-    fontSize: "clamp(3.6rem, 9vw, 9.5rem)"
-    fontWeight: 400
-    lineHeight: 0.9
-    letterSpacing: "-0.025em"
+    fontFamily: "Besley, Clarendon, Rockwell, Georgia, serif"
+    fontSize: "clamp(3rem, 8.3vw, 9.6rem)"
+    fontWeight: 800
+    lineHeight: 0.84
+    letterSpacing: "-0.03em"
+    textTransform: uppercase
   head:
-    fontFamily: "'Bodoni Moda', Didot, Georgia, serif"
-    fontSize: "clamp(2.4rem, 4.6vw, 4.4rem)"
-    fontWeight: 400
-    lineHeight: 1.02
-  sub:
-    fontFamily: "'Bodoni Moda', Didot, Georgia, serif"
-    fontSize: "clamp(2rem, 3vw, 2.9rem)"
-    fontWeight: 400
-    lineHeight: 1.02
+    fontFamily: "Besley, Georgia, serif"
+    fontSize: "clamp(2.4rem, 4.6vw, 4.6rem)"
+    fontWeight: 700
+    lineHeight: 1
   body:
-    fontFamily: "Spectral, 'Iowan Old Style', Georgia, serif"
-    fontSize: "clamp(1.05rem, .35vw + .98rem, 1.2rem)"
+    fontFamily: "Alegreya, 'Iowan Old Style', Georgia, serif"
+    fontSize: "clamp(1.08rem, .35vw + 1rem, 1.24rem)"
     fontWeight: 400
-    lineHeight: 1.6
-  small:
-    fontFamily: "Spectral, Georgia, serif"
-    fontSize: "0.95rem"
+    lineHeight: 1.55
+  rotulo:
+    fontFamily: "'Courier Prime', 'Courier New', monospace"
+    fontSize: "0.8rem"
     fontWeight: 400
-    lineHeight: 1.45
+    textTransform: uppercase
 rounded:
   none: "0"
 spacing:
@@ -47,87 +44,93 @@ components:
   button-tinta:
     backgroundColor: "{colors.tinta}"
     textColor: "{colors.papel-claro}"
+    font: "{typography.rotulo}"
     rounded: "{rounded.none}"
-    padding: "0.7rem 1.4rem"
     height: "48px"
   button-tinta-hover:
-    backgroundColor: "{colors.savia}"
-  button-linea:
-    textColor: "{colors.tinta}"
-    rounded: "{rounded.none}"
-    padding: "0.7rem 1.4rem"
-    height: "48px"
-  region-elegida:
-    backgroundColor: "{colors.tinta}"
-    textColor: "{colors.papel-claro}"
-    height: "44px"
+    backgroundColor: "{colors.prusia}"
+  etiqueta:
+    backgroundColor: "{colors.papel-claro}"
+    border: "1.5px solid {colors.tinta}"
+  sello:
+    textColor: "{colors.prusia}"
+    border: "2px solid + filete de 1px a 2px"
 ---
 
 # Design System: Herbario del año
 
 ## Overview
 
-Un libro de botánica abierto. Las láminas, recortadas de su papel, flotan sobre una página que cambia de tono con la estación según se baja: fría en invierno, verde tierno en primavera, cálida en verano, ocre en otoño. Comparte el lenguaje de Catábasis (papel, mucho aire, serif de libro, nombres latinos en cursiva de color, créditos en versalitas, cabecera mínima), pero no su idea: allí se baja al abismo y el papel se oscurece; aquí el tiempo es un ciclo y diciembre vuelve a enero.
+El taller del herbolario. Las láminas, recortadas de su papel, se montan sobre papel de estraza con su tira de papel engomado, su etiqueta escrita a máquina y el sello del pliego en tinta azul. El papel cambia de tono con la estación según se baja: gris de trapo en invierno, crudo en primavera, tostado en verano, ocre en otoño. Aire de oficio y de archivo, no de revista: letra de catálogo de semillas, filetes, casillas y sellos.
 
-El momento fuerte son las doce escenas del año, fijas mientras se baja: la planta brota en tinta, le llega el color, entran las figuras de detalle y se seca. Todo depende de la posición del scroll.
+Comparte con Catábasis las láminas de dominio público y el castellano, pero no su lenguaje: allí hay grabado, Garamond y rojo de rúbrica; aquí Clarendon, máquina de escribir y azul de Prusia.
+
+El momento fuerte son las doce escenas del año, fijas mientras se baja: el sello del mes se estampa, la planta brota en tinta, le llega el color, entran las figuras de detalle y se seca. Todo depende de la posición del scroll.
 
 ## Colors
 
 ### Primary
-- **Savia** `#3b6231`: la rúbrica. Nombres latinos, la fase actual de la lámina, el mes activo de la regla, los subrayados al pasar el ratón. Como el rojo de Catábasis, pero de hoja.
+- **Azul de Prusia** `#1e3d6e`: el sello. Nombres latinos, la fase actual, el mes activo de la regla, el número de cada pliego, los subrayados al pasar el ratón. Es el azul de la cianotipia de Anna Atkins, que la web ya usa para el herbario.
 
 ### Neutral
-- **Papel**: doce tonos, uno por mes (`scripts/render.mjs`, `PAPELES`), de `#e9ebe7` en enero a `#eadcc2` en octubre. Con las escenas, `escenas.js` funde la página entera de uno a otro; sin JavaScript cada mes lleva el suyo.
-- **Papel claro** `#f4f3ee`: el pliego del herbario y los campos.
-- **Tinta** `#1f241d` para el texto; **tinta 2** `#4d5247` para entradillas, créditos y notas.
+- **Papel de estraza**: doce tonos, uno por mes (`scripts/render.mjs`, `PAPELES`), de `#e3dfd5` en enero a `#e2c9a2` en octubre. Con las escenas, `escenas.js` funde la página entera de uno a otro; sin JavaScript cada mes lleva el suyo.
+- **Fibra**: un ruido de SVG muy tenue (`--fibra`) encima de todos los papeles. No es una imagen ni dibuja nada.
+- **Cartulina** `#f2ebdb`: etiquetas, tarjetas, la ficha de la portada y el pliego.
+- **Tinta ferrogálica** `#2a2119` para el texto; **tinta 2** `#5d5142` para entradillas, créditos y rótulos.
+- **Papel engomado** `rgb(196 172 128 / .72)`: las tiras que sujetan las plantas y las fichas.
 
 ### Tertiary
 - **Cianotipia** `#24559f`: sólo el herbario en azul (pantalla y PNG).
 
 ### Named Rules
-- **El color lo ponen las láminas.** La interfaz es papel y tinta; la savia marca lo que hay que leer como botánica.
+- **El color lo ponen las láminas.** La interfaz es papel, tinta y un único azul de sello.
 
 ## Typography
 
-**Bodoni Moda** (títulos, meses, nombres de planta, cursivas de las fases), la letra de la época de Sturm y de los libros de Redouté y de *Flore médicale*. **Spectral** para el texto. Alojadas en `app/fonts/`.
+**Besley** (títulos, meses, nombres de planta), una Clarendon del XIX como la de los catálogos de semillas y las etiquetas de cajón; el título y los meses en peso 800, el resto en 700, y las cursivas de los títulos en 400 azul. **Alegreya** para el texto corrido. **Courier Prime** para todo lo que en un herbario se escribe a máquina: estación y luz, campos de la etiqueta, floración por región, créditos, botones, la regla. Todas alojadas en `app/fonts/` (SIL Open Font License).
 
 ### Hierarchy
-- **Display**: el título y el nombre del mes, 4–9,5rem, con la segunda línea del título en cursiva y sangrada.
-- **Head**: títulos de sección, con la última palabra en cursiva de savia («Qué florece *hoy*»).
-- **Sub**: el nombre de la planta. **Body**: texto corrido. **Small**: créditos.
-- Versalitas (`font-variant-caps: all-small-caps`) para etiquetas de dato: estación y luz, regiones, «Lámina», campos de formulario.
+- **Display**: «HERBARIO» en mayúsculas y peso 800; el nombre de cada mes en 800 sin mayúsculas.
+- **Head**: títulos de sección, con la última palabra en cursiva azul («Qué florece *hoy*»).
+- **Body**: texto corrido en Alegreya. **Rótulo**: Courier Prime pequeña, a menudo en mayúsculas espaciadas.
 
 ## Layout
 
-Márgenes de `clamp(16px, 5vw, 72px)` y secciones separadas por `clamp(100px, 12vw, 180px)`. Cada escena: el mes y la etiqueta a la izquierda, la lámina al centro, las dos plantas acompañantes a la derecha y la regla del año pegada al borde derecho, como la sonda de Catábasis. En el móvil se apilan y la regla pasa abajo, con las iniciales.
+Márgenes de `clamp(16px, 5vw, 72px)` y secciones separadas por `clamp(100px, 12vw, 180px)`. Cada escena: el sello, el mes y la etiqueta a la izquierda, la lámina al centro, las dos plantas acompañantes a la derecha y la regla del año (con su número por mes) pegada al borde derecho. En el móvil se apilan y la regla pasa abajo, con las iniciales.
 
 ## Elevation & Depth
 
-Sin sombras de interfaz. La profundidad es de las capas de cada lámina: una silueta muy tenue de la planta detrás, la planta y, delante, las figuras de detalle, cada una a su velocidad.
+Sin sombras de interfaz. La profundidad es de las capas de cada lámina (una silueta tenue detrás, la planta y las figuras de detalle delante, cada una a su velocidad) y de lo que está pegado encima: cintas y sellos con `mix-blend-mode: multiply`.
 
 ## Shapes
 
-Esquinas rectas. Filetes de 1px sólo en botones, regiones y campos (como en Catábasis).
+Esquinas rectas. Filetes de 1,5px de tinta en etiquetas, tarjetas, botones y campos; punteados y discontinuos para las líneas de dato. Las fichas y los sellos van ligeramente torcidos (de -6° a 1,2°), como pegados a mano.
 
 ## Components
 
-### Buttons
-Esquina recta, 48px, filete de tinta. El de tinta se rellena y pasa a savia al pasar; el de línea sólo cambia el color del texto.
+### El sello
+Rótulo en Courier Prime negrita dentro de un filete doble azul, torcido. «Flora de la península» en la portada y «N.º 01» en cada mes; en las escenas baja desde más grande y se queda al empezar el mes.
 
-### La etiqueta (signature component)
-Sin caja, directamente sobre el papel: las cuatro fases en cursiva (la actual en savia y subrayada), el nombre latino en savia, el nombre en Bodoni, el estado del mes en cursiva, el texto, la floración por región en versalitas y el crédito de la lámina.
+### La etiqueta del pliego (signature component)
+Cartulina con filete: cabecera a máquina («Herbario del año · Pliego 01»), las cuatro fases como casillas (la actual, entintada en azul), el nombre latino en cursiva azul, el nombre en Besley, el texto, la floración por región como renglones punteados y el crédito de la lámina.
 
-### Fichas y tarjetas
-La planta o la lámina sin marco, sobre el papel (las láminas enteras con `mix-blend-mode: multiply`), y debajo latín en savia, nombre en Bodoni y crédito.
+### La prensa
+Las cuatro fases enseñadas con la amapola de mayo en cuatro tarjetas. En el ordenador se quedan fijas y se estampan una tras otra con el scroll; antes de estamparse son un hueco tenue.
+
+### Tarjetas y fichas
+«Qué florece hoy» en sobres de semillas (cartulina, filete, la planta sobre una línea discontinua); el catálogo con la lámina entera (`mix-blend-mode: multiply`) y un filete encima del nombre.
+
+### Calendario de cuaderno de campo
+Una fila por planta con doce casillas punteadas; los meses de flor se entintan de enero a diciembre al entrar la fila.
 
 ## Do's and Don'ts
 
 ### Do:
 - Sólo láminas reales recortadas, con su crédito.
-- Todo movimiento ligado al scroll; con `prefers-reduced-motion`, los meses uno tras otro.
+- Todo movimiento ligado al scroll; con `prefers-reduced-motion`, los meses uno tras otro y la prensa quieta.
 - La página entera legible sin JavaScript.
 
 ### Don't:
-- Mayúsculas de cartel, letras de palo seco o slab, tarjetas grises, fondos oscuros a pantalla completa.
-- Degradados, sombras, animaciones que se reproduzcan solas.
-- Imágenes generadas o redibujadas.
+- Didonas, letras de palo seco, pasteles, cursivas por todas partes: es lo que hacía la web demasiado delicada.
+- Tarjetas grises, sombras, degradados de adorno, esquinas redondeadas.
+- Animaciones que se reproduzcan solas. Imágenes generadas o redibujadas.
