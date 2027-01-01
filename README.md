@@ -55,3 +55,5 @@ Sin dependencias ni frameworks. CSP estricta en `app/_headers`.
 ## Despliegue
 
 Worker de Cloudflare con archivos estáticos (`wrangler.jsonc`), enganchado a `pedrogomez.dev/proyecto/herbario`: `npm run deploy`. GitHub Actions (`.github/workflows/ci.yml`) comprueba y construye en cada push y pull request.
+
+© 2027 Pedro Gómez
